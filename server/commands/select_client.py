@@ -1,3 +1,5 @@
+import utils
+
 
 def select_client(args, server):
     if not args:
@@ -14,4 +16,5 @@ def select_client(args, server):
 
     server.set_current_client(client)
 
+    utils.show_logo()
     print(f"\nClient {client_id} selected\n")

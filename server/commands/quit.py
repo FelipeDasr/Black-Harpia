@@ -8,6 +8,8 @@ def quit_(_, server):
 
     if current_client is not None:
         server.set_current_client(None)
+        utils.show_logo()
+
         print(f"\nClient {current_client.id} deselected\n")
         return
 

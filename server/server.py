@@ -20,6 +20,7 @@ class Server:
         # Clients control
         self.next_user_id = 0
         self.clients = []
+        self.current_client = None
 
     def accept_connections_async(self):
         self.accept_clients_thread.start()
@@ -67,6 +68,12 @@ class Server:
                 return client
 
         return None
+
+    def get_current_client(self) -> Client:
+        return self.current_client
+
+    def set_current_client(self, client: Client):
+        self.current_client = client
 
     def disconnect_client_by_id(self, id_) -> bool:
         client = self.get_client_by_id(id_)

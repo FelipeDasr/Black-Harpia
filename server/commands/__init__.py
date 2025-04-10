@@ -1,5 +1,6 @@
 from .select_client import select_client
 from .execute import execute
+from .clear import clear
 from .quit import quit_
 
 
@@ -20,7 +21,7 @@ class CommandsController:
             return self.commands[command_name](sliced_line[1:], self.server)
         else:
             # Default execution
-            raise self.commands["execute"](sliced_line, self.server)
+            return self.commands["execute"](sliced_line, self.server)
 
     def register_command(self, command_name, command_function):
         self.commands[command_name] = command_function
@@ -30,5 +31,7 @@ class CommandsController:
         self.register_command("exit", quit_)
         self.register_command("quit", quit_)
 
+        self.register_command("clear", clear)
+        self.register_command("cls", clear)
 
         self.register_command("execute", execute)

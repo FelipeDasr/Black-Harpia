@@ -1,4 +1,5 @@
 from .select_client import select_client
+from .list_clients import list_clients
 from .execute import execute
 from .clear import clear
 from .quit import quit_
@@ -28,6 +29,7 @@ class CommandsController:
 
     def register_all_commands(self):
         self.register_command("select-client", select_client)
+        self.register_command("clients", list_clients)
         self.register_command("exit", quit_)
         self.register_command("quit", quit_)
 

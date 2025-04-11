@@ -107,6 +107,9 @@ class Server:
     def set_current_client(self, client: Client):
         self.current_client = client
 
+    def get_clients(self):
+        return self.clients
+
     def disconnect_client_by_id(self, id_, show_info_message = False) -> bool:
         client = self.get_client_by_id(id_)
         if client:

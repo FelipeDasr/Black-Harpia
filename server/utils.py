@@ -1,4 +1,4 @@
-from colors import cyan, yellow, reset_color, bold
+from colors import cyan, yellow, reset_color
 from platform import system
 
 import os

@@ -62,12 +62,44 @@ class Server:
         self.clients.append(new_client)
         return
 
+    def send_text_command_to_current_client(self, command):
+        if self.current_client is None:
+            print("\nNo client selected.\n")
+            return
+
+        try:
+            command = command.encode('utf-8')
+            self.current_client.connection.send(command)
+        except socket.error as e:
+            self.disconnect_client_by_id(self.current_client.id, True)
+            return False
+
+        return True
+
+    def receive_text_from_current_client(self):
+        if self.current_client is None:
+            print("\nNo client selected.\n")
+            return
+
+        try:
+            response = self.current_client.connection.recv(1000000)
+            if not response:
+                self.disconnect_client_by_id(self.current_client.id, True)
+                return
+
+            return response.decode('utf-8')
+        except socket.error as e:
+            self.disconnect_client_by_id(self.current_client.id, True)
+            return
+
+
+
     def get_client_by_id(self, id_) -> Client:
         for client in self.clients:
             if client.id == id_:
                 return client
 
-        return None
+        return
 
     def get_current_client(self) -> Client:
         return self.current_client
@@ -75,11 +107,18 @@ class Server:
     def set_current_client(self, client: Client):
         self.current_client = client
 
-    def disconnect_client_by_id(self, id_) -> bool:
+    def disconnect_client_by_id(self, id_, show_info_message = False) -> bool:
         client = self.get_client_by_id(id_)
         if client:
             client.close()
             self.clients.remove(client)
+
+            if self.current_client and self.current_client.id == id_:
+                self.set_current_client(None)
+
+            if show_info_message:
+                print(f"\nClient {client.id} disconnected.\n")
+
             return True
 
         return False

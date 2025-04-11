@@ -21,7 +21,7 @@ class CommandsController:
             return self.commands[command_name](sliced_line[1:], self.server)
         else:
             # Default execution
-            return self.commands["execute"](sliced_line, self.server)
+            return self.commands["__send_shell_command__"](sliced_line, self.server)
 
     def register_command(self, command_name, command_function):
         self.commands[command_name] = command_function
@@ -34,4 +34,4 @@ class CommandsController:
         self.register_command("clear", clear)
         self.register_command("cls", clear)
 
-        self.register_command("execute", execute)
+        self.register_command("__send_shell_command__", execute)

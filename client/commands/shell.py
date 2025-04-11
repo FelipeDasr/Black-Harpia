@@ -3,7 +3,7 @@ import socket
 
 
 def shell(args, server: socket.socket):
-    response = '\n\033[1;92msuccess\033[0;0m, command executed.\n'
+    response = '\033[1;92msuccess\033[0;0m, command executed.'
     command = " ".join(args)
 
     try:
@@ -17,6 +17,6 @@ def shell(args, server: socket.socket):
         response = f"Error executing command: {e.stderr}"
 
     try:
-        server.send(response.encode('utf-8'))
+        server.send(f'\n{response}\n'.encode('utf-8'))
     except socket.error as e:
         pass

@@ -1,3 +1,4 @@
+from .chdir import chdir
 from .shell import shell
 
 
@@ -20,4 +21,7 @@ class CommandsController:
             return self.commands["__execute_shell_command__"](sliced_line, self.server)
 
     def register_all_commands(self):
+        self.register_command("chdir", chdir)
+        self.register_command("cd", chdir)
+
         self.register_command("__execute_shell_command__", shell)

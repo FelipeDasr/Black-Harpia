@@ -1,4 +1,6 @@
+from colors import cyan, yellow, reset_color, bold
 from platform import system
+
 import os
 
 
@@ -10,18 +12,18 @@ def clear_screen():
 
 def show_logo(all_infos=False):
     clear_screen()
-    display = """\n
+    display = f"""\n{cyan}
 ███   █    ██   ▄█▄    █  █▀     █   █ ██   █▄▄▄▄ █ ▄▄  ▄█ ██   
 █  █  █    █ █  █▀ ▀▄  █▄█       █   █ █ █  █  ▄▀ █   █ ██ █ █  
 █ ▀ ▄ █    █▄▄█ █   ▀  █▀▄       ██▀▀█ █▄▄█ █▀▀▌  █▀▀▀  ██ █▄▄█ 
 █  ▄▀ ███▄ █  █ █▄  ▄▀ █  █      █   █ █  █ █  █  █     ▐█ █  █ 
 ███       ▀   █ ▀███▀    █           █     █   █          ▐    █ 
              █          ▀           ▀     █   ▀               █   v1.0
-            ▀                           ▀                   ▀
+            ▀                            ▀                   ▀{reset_color}
 """
 
     if all_infos:
-        display += "\nBy FelipeDasr\n"
+        display += f"\nBy {yellow}FelipeDasr{reset_color}\n"
 
     print(display)
 

@@ -3,6 +3,7 @@ from .list_clients import list_clients
 from .execute import execute
 from .clear import clear
 from .quit import quit_
+from .help import help_
 
 
 class CommandsController:
@@ -35,5 +36,7 @@ class CommandsController:
 
         self.register_command("clear", clear)
         self.register_command("cls", clear)
+
+        self.register_command("help", help_)
 
         self.register_command("__send_shell_command__", execute)
